@@ -1,0 +1,20 @@
+name: Build JARVIS
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - run: xcodebuild -version
+      - run: >
+          xcodebuild -project JARVIS.xcodeproj -scheme MyApp
+          -destination 'platform=macOS'
+          CODE_SIGNING_ALLOWED=NO build
